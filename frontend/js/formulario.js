@@ -99,7 +99,6 @@ function validarFormularioCita() {
         }).catch(err => console.log(err));
     } else {
         campoError.show();
-        // Desplazar la vista hacia arriba para ver los errores
         window.scrollTo(0, 0); 
     }
 }
@@ -215,7 +214,6 @@ function validarRepetirContrasena(elemento) {
 function agregarError(mensaje) {
     $('#listaErrores').append(mensaje);
 }
-
 
 async function cargarInfoPaises() {
     try {

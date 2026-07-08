@@ -17,7 +17,6 @@ mongoose.connect('mongodb://localhost:27017/IEI_N3_C2')
 const PORT = process.env.PORT || 3000;
 aplicacion.listen(PORT, () => console.log(`Corriendo en el puerto: ${PORT}`));
 
-
 const direccion = new mongoose.Schema({
     comuna: { type: String, required: true },
     calle: { type: String, required: true },
@@ -83,7 +82,6 @@ const citaMedicaSchema = new mongoose.Schema({
 
 const CitaMedica = mongoose.model('CitaMedica', citaMedicaSchema, 'citas_medicas');
 
-
 aplicacion.post('/guardarUsuario', async (solicitud, respuesta) => {
     try {
         const { nombre, rut, correo, telefono, fechaNacimiento, nacionalidad, genero, direccion, contrasena } = solicitud.body;
@@ -96,7 +94,6 @@ aplicacion.post('/guardarUsuario', async (solicitud, respuesta) => {
             nombre, rut, correo, telefono, fechaNacimiento: fechaNac, 
             nacionalidad, genero, direccion: objetoDireccion, contrasena: contrasenaHash 
         });
-
         await nuevoUsuario.save();
         respuesta.status(200).json({ message: 'Datos Ingresados Correctamente' });
     }
@@ -124,7 +121,6 @@ aplicacion.get('/obtenerUsuarios', async (request, response) => {
 aplicacion.post('/guardarCita', async (solicitud, respuesta) => {
     try {
         const { usuario_id, especialidad, medico, centroMedico, fecha, hora, costo, diagnostico, tratamiento, observaciones } = solicitud.body;
-        
         const nuevaCita = new CitaMedica({ 
             usuario_id, especialidad, medico, centroMedico, fecha, hora, costo, diagnostico, tratamiento, observaciones 
         });
@@ -154,7 +150,6 @@ aplicacion.get('/obtenerCitas', async (request, response) => {
         response.status(500).json({ message: 'No ha sido posible obtener las citas. ', excepcion });
     }
 });
-
 
 aplicacion.get('/obtenerPaises', async (request, response) => {
     try {

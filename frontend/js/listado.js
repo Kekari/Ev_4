@@ -3,9 +3,6 @@ window.onload = function () {
     obtenerCitas();
 }
 
-// ==========================================
-// RENDERIZAR TABLA DE USUARIOS
-// ==========================================
 async function obtenerUsuarios() {
     try {
         const respuesta = await fetch('http://localhost:3000/obtenerUsuarios');
@@ -46,9 +43,6 @@ async function obtenerUsuarios() {
     }
 }
 
-// ==========================================
-// RENDERIZAR TABLA DE CITAS MÉDICAS (Con $lookup)
-// ==========================================
 async function obtenerCitas() {
     try {
         const respuesta = await fetch('http://localhost:3000/obtenerCitas');
@@ -57,17 +51,14 @@ async function obtenerCitas() {
         new DataTable('#tablaCitas', {
             data: citas,
             columns: [
-                // Estos primeros dos campos vienen del $lookup hacia la colección usuarios
                 { data: 'datos_paciente.rut' },    
                 { data: 'datos_paciente.nombre' }, 
-                // Los siguientes son campos nativos de la cita
                 { data: 'especialidad' },
                 { data: 'medico' },
                 { data: 'centroMedico' },
                 { 
                     data: 'fecha',
                     render: function(data) {
-                        // Forzamos la zona horaria UTC para que la fecha en el front coincida con el input
                         const options = { timeZone: 'UTC', year: 'numeric', month: '2-digit', day: '2-digit' };
                         return data ? new Date(data).toLocaleDateString('es-CL', options) : 'N/A';
                     }
