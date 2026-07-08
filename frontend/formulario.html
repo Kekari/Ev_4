@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="./assets/images/nube.png" type="image/x-icon">
+    <link rel="stylesheet" href="./css/brite.css">
+    <link rel="stylesheet" href="./css/estilos.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="./js/jQuery v4.0.0.js"></script>
+    <script src="./js/formulario.js"></script>
+
+    <title>Formularios del Sistema</title>
+</head>
+
+<body>
+    <nav class="navbar navbar-expand-lg bg-primary" data-bs-theme="dark">
+        <div class="container-fluid">
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link" href="./listado.html">Listados</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="./formulario.html">Formularios de Registro</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <br>
+
+    <div class="container mb-5">
+        <div class="row col">
+            <div class="alert alert-danger" role="alert" id="errorFormulario" style="display: none;">
+                <p>Revise los siguientes errores en su formulario:</p>
+                <ul id="listaErrores"></ul>
+            </div>
+        </div>
+
+        <form id="formularioRegistro">
+            <p class="h1">Registro de Usuario</p>
+            <hr>
+
+            <div class="container">
+                <p class="h4">Datos Personales</p>
+                <div class="row mt-3">
+                    <div class="col-md-4 mb-3">
+                        <label for="input_nombre" class="form-label">* Nombre Usuario:</label>
+                        <input class="form-control" type="text" name="nombre" id="input_nombre" placeholder="Ingrese su nombre" onchange="validarInput(this)">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="inputRut" class="form-label">* Rut:</label>
+                        <input type="text" name="rut" id="inputRut" class="form-control" placeholder="Ingrese su RUT" onchange="validaRut(this)">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="input_correo" class="form-label">* Correo Electrónico:</label>
+                        <input class="form-control" type="email" name="correo" id="input_correo" placeholder="ejemplo@correo.com" onchange="validarCorreo(this)">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-3 mb-3">
+                        <label for="inputTelefono" class="form-label">Teléfono:</label>
+                        <input type="text" name="telefono" id="inputTelefono" class="form-control">
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label" for="selectGenero">Género:</label>
+                        <select class="form-select" name="genero" id="selectGenero">
+                            <option selected value="">Seleccione...</option>
+                            <option value="M">Masculino</option>
+                            <option value="F">Femenino</option>
+                            <option value="O">Otro</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label class="form-label" for="selectNacionalidad">* Nacionalidad:</label>
+                        <select class="form-select" name="nacionalidad" id="selectNacionalidad" onchange="validarInput(this)">
+                            <option selected value="">Seleccione...</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3 mb-3">
+                        <label for="inputNacimiento" class="form-label">Fecha de Nacimiento:</label>
+                        <input type="date" class="form-control" name="fechaNacimiento" id="inputNacimiento" onchange="validarFechaNacimiento(this)">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="input_contrasena" class="form-label">* Contraseña:</label>
+                        <input type="password" class="form-control" name="contrasena" id="input_contrasena" onchange="validarContrasena(this)">
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="input_rep_contrasena" class="form-label">* Repetir Contraseña:</label>
+                        <input type="password" class="form-control" name="input_repetir_contrasena" id="input_rep_contrasena" onchange="validarRepetirContrasena(this)">
+                    </div>
+                </div>
+                <hr>
+
+                <p class="h4 mt-4">Dirección</p>
+                <div class="row mt-3">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label" for="selectComuna">* Comuna:</label>
+                        <select class="form-select" name="comuna" id="selectComuna" onchange="validarInput(this)">
+                            <option selected value="">Seleccione...</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label for="input_calle" class="form-label">* Calle:</label>
+                        <input type="text" class="form-control" name="calle" id="input_calle" onchange="validarInput(this)">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="input_numero" class="form-label">Número:</label>
+                        <input type="text" class="form-control" name="numero" id="input_numero">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="input_departamento" class="form-label">Depto/Oficina:</label>
+                        <input type="text" class="form-control" name="departamento" id="input_departamento">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="input_codigoPostal" class="form-label">Código Postal:</label>
+                        <input type="text" class="form-control" name="codigoPostal" id="input_codigoPostal">
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col d-flex justify-content-end">
+                        <button type="button" class="btn btn-secondary me-2">Cancelar</button>
+                        <button type="button" class="btn btn-primary" onclick="validarFormulario()">Guardar Usuario</button>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <br><br><br>
+
+        <form id="formularioCita" class="mt-5">
+            <p class="h1">Agendar Cita Médica</p>
+            <hr>
+
+            <div class="container">
+                <div class="row mt-3">
+                    <div class="col-md-12 mb-3">
+                        <label class="form-label" for="selectUsuarioCita">* Paciente (Usuario):</label>
+                        <select class="form-select" name="usuario_id" id="selectUsuarioCita" onchange="validarInput(this)">
+                            <option selected value="">Seleccione un usuario registrado...</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="input_especialidad" class="form-label">* Especialidad:</label>
+                        <input class="form-control" type="text" name="especialidad" id="input_especialidad" onchange="validarInput(this)">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="input_medico" class="form-label">* Médico Tratante:</label>
+                        <input class="form-control" type="text" name="medico" id="input_medico" onchange="validarInput(this)">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="input_centro" class="form-label">* Centro Médico:</label>
+                        <input class="form-control" type="text" name="centroMedico" id="input_centro" onchange="validarInput(this)">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-4 mb-3">
+                        <label for="input_fechaCita" class="form-label">* Fecha:</label>
+                        <input type="date" class="form-control" name="fecha" id="input_fechaCita" onchange="validarInput(this)">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="input_hora" class="form-label">* Hora (HH:MM):</label>
+                        <input type="time" class="form-control" name="hora" id="input_hora" onchange="validarInput(this)">
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <label for="input_costo" class="form-label">Costo ($):</label>
+                        <input type="number" class="form-control" name="costo" id="input_costo">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-12 mb-3">
+                        <label for="input_diagnostico" class="form-label">Diagnóstico:</label>
+                        <textarea class="form-control" name="diagnostico" id="input_diagnostico" rows="2"></textarea>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="input_tratamiento" class="form-label">Tratamiento:</label>
+                        <textarea class="form-control" name="tratamiento" id="input_tratamiento" rows="2"></textarea>
+                    </div>
+                    <div class="col-md-12 mb-3">
+                        <label for="input_obs" class="form-label">Observaciones:</label>
+                        <textarea class="form-control" name="observaciones" id="input_obs" rows="2"></textarea>
+                    </div>
+                </div>
+
+                <div class="row mt-3">
+                    <div class="col d-flex justify-content-end">
+                        <button type="button" class="btn btn-secondary me-2">Cancelar</button>
+                        <button type="button" class="btn btn-primary" onclick="validarFormularioCita()">Guardar Cita</button>
+                    </div>
+                </div>
+                <hr>
+                <div class="row">
+                    <div class="col"><p>Los campos marcados con <strong>*</strong> son requeridos.</p></div>
+                </div>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
